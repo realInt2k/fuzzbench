@@ -19,3 +19,5 @@ report_filestore: /home/zung/artifact-fuzzbench/report-data
 
 # Flag that indicates this is a local experiment.
 local_experiment: true
+
+#runner_cpu_list: "4-17"

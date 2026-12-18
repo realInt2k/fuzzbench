@@ -190,6 +190,10 @@ def read_and_validate_experiment_config(config_filename: str) -> Dict:
             Requirement(False, str, False, ''),
         'micro_experiment':
             Requirement(False, bool, False, ''),
+        'runner_cpu_list':
+            Requirement(False, str, False, ''),
+        'measurer_cpu_list':
+            Requirement(False, str, False, ''),
     }
 
     all_params_valid = _validate_config_parameters(config, config_requirements)
@@ -747,7 +751,7 @@ def run_experiment_main(args=None):
         parser.error(f'The sum of runners ({runners_cpus}) and measurers cpus '
                      f'({measurers_cpus}) is greater than the available cpu '
                      f'cores (os.cpu_count()).')
-
+    
     if args.custom_seed_corpus_dir:
         if args.no_seeds:
             parser.error('Cannot enable options "custom_seed_corpus_dir" and '

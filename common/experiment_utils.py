@@ -178,3 +178,17 @@ def get_trial_bucket_dir(fuzzer, benchmark, trial_id):
     bucket = os.environ['EXPERIMENT_FILESTORE']
     return posixpath.join(bucket, get_experiment_name(), 'experiment-folders',
                           get_trial_dir(fuzzer, benchmark, trial_id))
+
+def parse_cpu_list(spec) -> list|None: 
+    """I wanna scan 4-7,10,12-13 ... to a list"""
+    if not spec:
+        return None
+    cpus = []
+    for part in str(spec).split(','):
+        part = part.strip()
+        if '-' in part:
+            l, h = map(int, part.split('-'))
+            cpus.extend(range(l, h + 1))
+        else:
+            cpus.append(int(part))
+    return cpus

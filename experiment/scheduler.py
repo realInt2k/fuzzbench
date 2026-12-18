@@ -581,17 +581,18 @@ def schedule_loop(experiment_config: dict):
     pool_args = ()
     core_allocation = None
     runners_cpus = experiment_config['runners_cpus']
-    if runners_cpus is not None:
+    runner_cpu_list = experiment_utils.parse_cpu_list(
+                        experiment_config.get('runner_cpu_list'))
+    if runners_cpus is not None or runner_cpu_list:
         if local_experiment:
             runner_num_cpu_cores = experiment_config['runner_num_cpu_cores']
-            processes = runners_cpus // runner_num_cpu_cores
-            logger.info('Scheduling runners from core 0 to %d.',
-                        runner_num_cpu_cores * processes - 1)
+            cpus = runner_cpu_list or list(range(runners_cpus))
+            processes = len(cpus) // runner_num_cpu_cores
             core_allocation = {}
-            for cpu in range(0, runner_num_cpu_cores * processes,
-                             runner_num_cpu_cores):
-                core_allocation[
-                    f'{cpu}-{cpu + runner_num_cpu_cores - 1}'] = None
+            for i in range(processes):
+                block = cpus[i * runner_num_cpu_cores:(i + 1) * runner_num_cpu_cores]
+                core_allocation[','.join(map(str, block))] = None
+            logger.info('Scheduling runners on cpusets: %s', list(core_allocation)) 
             pool_args = (processes,)
         else:
             pool_args = (runners_cpus,)
