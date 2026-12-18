@@ -164,10 +164,10 @@ def dispatcher_main():
                                              args=(experiment.config,))
     scheduler_loop_thread.start()
 
-    measurer_main_process = multiprocessing.Process(
-        target=measure_manager.measure_main, args=(experiment.config,))
+    # measurer_main_process = multiprocessing.Process(
+    #     target=measure_manager.measure_main, args=(experiment.config,))
 
-    measurer_main_process.start()
+    # measurer_main_process.start()
 
     is_complete = False
     while True:
@@ -176,16 +176,16 @@ def dispatcher_main():
             is_complete = not measurer_main_process.is_alive()
 
         # Generate periodic output reports.
-        reporter.output_report(experiment.config,
-                               in_progress=not is_complete,
-                               coverage_report=is_complete)
+        #reporter.output_report(experiment.config,
+        #                       in_progress=not is_complete,
+        #                       coverage_report=is_complete)
 
         if is_complete:
             # Experiment is complete, bail out.
             break
 
     scheduler_loop_thread.join()
-    measurer_main_process.join()
+    # measurer_main_process.join()
 
     _record_experiment_time_ended(experiment.experiment_name)
     logs.info('Experiment ended.')
