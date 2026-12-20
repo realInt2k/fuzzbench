@@ -173,7 +173,7 @@ def dispatcher_main():
     while True:
         time.sleep(LOOP_WAIT_SECONDS)
         if not scheduler_loop_thread.is_alive():
-            is_complete = not measurer_main_process.is_alive()
+            is_complete = True # not measurer_main_process.is_alive()
 
         # Generate periodic output reports.
         #reporter.output_report(experiment.config,

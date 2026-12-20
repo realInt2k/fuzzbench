@@ -1,3 +1,12 @@
+# build your local registry:
+
+`docker run -d -p 5000:5000 --restart=always --name registry`
+
+check if they're running on separate cores:
+
+` docker ps --format '{{.Names}}' | grep -v -e dispatcher -e registry | \
+  xargs -r -I{} docker inspect -f '{{.Name}}  cpuset={{.HostConfig.CpusetCpus}}' {}`
+
 # FuzzBench: Fuzzer Benchmarking As a Service
 
 FuzzBench is a free service that evaluates fuzzers on a wide variety of
